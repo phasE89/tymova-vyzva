@@ -63,3 +63,7 @@ Programovat umět nemusíš.
 - Hru z téhle šablony ještě žádné děti nehrály. Hrály a hrají tu, ze které vznikla.
 - Nasazení na úplně nový účet Supabase a Vercelu. Postup je v návodu, před odesláním odkazu dětem si ho ale projdi sám.
 - Skutečný iPhone, Mac a čtečka obrazovky. Proto je v postupu krok, kdy si hru před dětmi zkouší trenér na iPhonu i Androidu.
+
+## Licence
+
+[MIT](LICENSE): balík smíš zdarma použít, upravit i šířit dál, jen v něm nech text licence. Je bez záruky. Písmo Nunito má vlastní licenci, [SIL Open Font License](tymova-vyzva/kostra/public/fonts/OFL-Nunito.txt).
