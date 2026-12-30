@@ -1,0 +1,152 @@
+.drill-deck {
+  display: grid;
+  padding-inline: clamp(8px, 2.8vw, 18px);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--paper-edge);
+}
+.drill {
+  --key: clamp(44px, 12vw, 54px);
+  --field: color-mix(in srgb, var(--klub) 35%, var(--card));
+  display: grid;
+  grid-template-columns: clamp(56px, 37vw - 61px, 112px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(4px, 5vw - 13px, 14px);
+  min-height: 90px;
+  padding-block: 4px;
+}
+.drill + .drill { border-top: 1px solid var(--line); }
+.tile-2, .tile-5 { --field: color-mix(in srgb, var(--zlata) 55%, var(--card)); }
+.tile-3 { --field: color-mix(in srgb, var(--ink) 24%, var(--card)); }
+.tile-4 { --field: color-mix(in srgb, var(--klub) 20%, var(--card)); }
+.drill-picture {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  height: 81px;
+  container-type: size;
+  cursor: pointer;
+}
+/* A miniature centre circle under the boots, in the same perspective as the party stage. */
+.drill-picture::before, .drill-picture::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 1%;
+  width: 100%;
+  height: 24%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 49%, var(--card) 49% 51%, transparent 51%), var(--field);
+}
+/* Outside football the spot under the figure has no halfway line. */
+.drill-picture.plain::before { background: var(--field); }
+.drill-picture::after {
+  bottom: 6%;
+  width: 46%;
+  height: 10%;
+  border: 1.5px solid var(--card);
+  background: none;
+}
+.drill-picture .still { max-width: 100cqw; max-height: 90cqh; transform-origin: 50% 100%; }
+.film {
+  position: relative;
+  align-self: end;
+  overflow: hidden;
+  background: 0 0 / 100% 100% no-repeat;
+}
+.drill-picture :is(.film, .still) { margin-bottom: 10cqh; filter: drop-shadow(0 2px 1px var(--shadow)); }
+/* The squat starts left of the middle of its animation cell. */
+[data-art="drepy"] .film { translate: 16% 0; }
+.film img { position: absolute; inset: 0 auto auto 0; max-width: none; user-select: none; }
+.drill-words { min-width: 0; }
+.drill-words h2 { font-size: clamp(16px, 4.8vw, 23px); font-weight: 900; }
+.drill-words p { margin-top: 3px; color: var(--soft); font-size: 15px; line-height: 1.2; }
+.drill-count {
+  display: grid;
+  grid-template-columns: var(--key) clamp(48px, 20vw - 19px, 68px) var(--key);
+  align-items: center;
+}
+.drill-count button:not(.amount) { height: 60px; }
+.drill-count button > span {
+  display: grid;
+  place-items: center;
+  height: calc(var(--key) + 2px);
+  border-radius: 15px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  box-shadow: inset 0 -3px 0 var(--line);
+}
+.drill-count button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.drill-count .more > span { border: 0; color: var(--papir); background: var(--ink); box-shadow: inset 0 -4px 0 var(--deep); }
+.drill-count button:active:enabled > span { box-shadow: none; translate: 0 2px; }
+.drill-count button:disabled > span {
+  border: 0;
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--soft);
+}
+.drill-count svg { width: 23px; height: 23px; stroke-width: 3; }
+.drill-count button:disabled svg { width: 18px; stroke-width: 2.4; }
+.amount {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  font-size: 27px;
+  font-weight: 950;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  /* The dots say that the number can be typed. An input cannot be underlined by text-decoration. */
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px) center calc(100% - 5px) / 27px 2px no-repeat;
+}
+.amount::placeholder { color: inherit; }
+.amount:focus { outline: 2px solid var(--ink); outline-offset: -2px; background-color: var(--papir); }
+button.amount { font-size: clamp(16px, 4.9vw, 21px); }
+.drill[data-invalid] .amount { background-color: var(--gold-soft); color: var(--danger); }
+@media (hover: hover) {
+  .drill-count button:enabled:hover span { background: var(--gold-soft); color: var(--ink); box-shadow: inset 0 -4px 0 var(--zlata); }
+  .amount:hover { background-color: var(--papir); }
+}
+@media (max-width: 359px) {
+  .drill-deck { padding-inline: 8px; }
+  .drill-words p { font-size: 14px; }
+  .amount { font-size: 23px; }
+  button.amount { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .drill-deck { padding: 0 24px; }
+  .drill { grid-template-columns: 132px minmax(0, 1fr) auto; gap: 20px; }
+  .drill-words h2 { font-size: 26px; }
+  .drill-words p { font-size: 17px; }
+  .drill-count { grid-template-columns: var(--key) 88px var(--key); }
+  .drill-count .amount { font-size: 32px; }
+  .drill-count button.amount { font-size: 24px; }
+  .drill-deck:is([data-count="2"], [data-count="3"]) {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 24px 0;
+  }
+  .drill-deck:is([data-count="2"], [data-count="3"]) .drill {
+    --key: clamp(44px, 5vw - 8px, 56px);
+    grid-template: auto 1fr auto / minmax(0, 1fr);
+    align-items: start;
+    justify-items: stretch;
+    padding: 0 clamp(12px, 2.9vw - 18px, 24px);
+    text-align: center;
+  }
+  .drill-deck:is([data-count="2"], [data-count="3"]) .drill + .drill { border: 0; border-left: 1px solid var(--line); }
+  .drill-deck:is([data-count="2"], [data-count="3"]) .drill-picture { height: clamp(156px, 17vw, 220px); }
+  .drill-deck:is([data-count="2"], [data-count="3"]) .drill-count { grid-template-columns: var(--key) minmax(0, 1fr) var(--key); }
+  .drill-deck:is([data-count="2"], [data-count="3"]) .amount { font-size: clamp(23px, 2.4vw, 34px); }
+  .drill-deck:is([data-count="2"], [data-count="3"]) button.amount { font-size: clamp(18px, 1.6vw, 25px); }
+}
+@media (max-width: 1023px) {
+  .drill[data-invalid] .amount { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .drill-deck[data-count] .drill[data-invalid] .amount { font-size: 18px; }
+}

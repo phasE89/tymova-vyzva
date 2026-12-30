@@ -1,0 +1,5 @@
+.mascot-layer { --mascot-size: 104px; position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.mascot-layer canvas { position: absolute; left: 0; top: 0; display: block; opacity: 0; }
+.mascot-dance { display: block; width: 100%; height: 100%; pointer-events: none; }
+@media (min-width: 850px) { .mascot-layer { --mascot-size: 150px; } }
+@media print { .mascot-layer { display: none; } }

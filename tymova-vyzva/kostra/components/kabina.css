@@ -1,0 +1,137 @@
+.kabina { display: grid; gap: 16px; }
+.kabina > h1:only-of-type { margin-bottom: 0; }
+.posts { background: var(--card); border-radius: 16px; box-shadow: var(--paper-edge); }
+.post { padding: 18px 16px 14px; }
+.post + .post { border-top: 1px solid var(--line); }
+.post-head { display: flex; align-items: center; gap: 12px; }
+.post-head p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; min-width: 0; }
+.post-head time { flex-basis: 100%; color: var(--soft); font-size: 14px; line-height: 1.2; }
+.name-button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -8px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.name-button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.post-points {
+  flex: none;
+  margin-left: auto;
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: -.025em;
+}
+.post-done { margin-top: 12px; font-size: 18px; font-weight: 700; }
+.post-extra { font-weight: 850; }
+.post-badges { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; }
+.post-badges button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  font-weight: 850;
+  line-height: 1.15;
+  text-align: left;
+}
+.post-badges button .patch-art { flex: none; }
+.team-post { border: 0; border-radius: 12px; background: var(--klub-tmava); color: var(--papir); }
+.team-post + .team-post { margin-top: 8px; }
+.team-post .post-head strong { font-size: 18px; font-weight: 1000; }
+.team-post .post-head svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--zlata);
+  color: var(--ink);
+}
+.team-post .post-head time { flex: none; margin-left: auto; color: inherit; }
+.team-post > p { margin-top: 7px; }
+
+.reactions { margin-top: 4px; }
+.reactions-row { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.reaction-pill { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; min-width: 44px; align-items: center; }
+.reaction-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: var(--tint);
+  font-size: 17px;
+}
+.palette button, .reaction-pill span {
+  color: var(--ink);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Nunito, sans-serif;
+}
+.reaction-pill .mine { box-shadow: inset 0 0 0 2px var(--ink); }
+.reaction-pill b { font-family: Nunito, sans-serif; font-size: 15px; font-weight: 1000; }
+.react-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 750;
+}
+.react-button svg { width: 25px; height: 25px; }
+.reactions-row > .react-button:first-child { margin-left: 0; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--tint);
+  animation: palette-in .18s ease-out;
+}
+.palette button { height: 46px; border-radius: 12px; font-size: 25px; line-height: 1; }
+.palette [aria-pressed=true] { background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); }
+.palette button:active { scale: 1.25; }
+@media (max-width: 389px) { .palette { grid-template-columns: repeat(4, 1fr); } }
+@keyframes palette-in { from { translate: 0 -6px; opacity: 0; } }
+.reaction-names { padding: 4px 0 6px; font-size: 15px; }
+.reaction-names span { display: inline-block; width: 30px; }
+.team-post :focus-visible { outline-color: var(--zlata); }
+.team-post .palette :focus-visible { outline-color: var(--ink); }
+.post .reactions { margin-top: 8px; }
+.post .palette { margin-top: 6px; }
+.badge-post { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; padding-block: 14px 8px; }
+.badge-post .post-head { flex-basis: 100%; }
+.badge-post .post-badges { margin-top: 4px; }
+.badge-post .post-badges button { min-width: 48px; }
+.badge-post .reactions { margin-top: 7px; }
+.badge-post .reactions:has(.palette, .reaction-names, .error) { flex-basis: 100%; }
+.badge-post .react-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reactions-row + .palette button:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .name-button:hover, .react-button:hover, .post-badges button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .palette button:hover { background: var(--card); }
+}
+@media (min-width: 1024px) {
+  .kabina { gap: 28px; }
+  .post {
+    display: grid;
+    grid-template-columns: minmax(240px, 3fr) minmax(0, 5fr) minmax(164px, 2fr);
+    gap: 4px 24px;
+    align-items: start;
+    padding: 24px 28px;
+  }
+  .post-head { grid-area: 1 / 1 / span 3; }
+  .post-done, .post-extra, .post-badges, .team-post > p { grid-column: 2; }
+  .post-done, .team-post > p { margin-top: 10px; }
+  .team-post .post-head { flex-wrap: wrap; }
+  .post .reactions, .badge-post .reactions:has(.palette, .reaction-names, .error) { grid-area: 1 / 3 / span 3; margin-top: 0; }
+  .badge-post { display: grid; }
+  .badge-post .post-badges { margin-top: 0; }
+  .post .reactions-row { justify-content: end; }
+  .post .react-button:first-child { margin-left: auto; }
+  .palette { grid-template-columns: repeat(3, 1fr); }
+}

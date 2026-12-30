@@ -1,0 +1,45 @@
+/* Each response ends on the ordinary, readable state. */
+.training .receipt, .goal .cup.fresh img, .new-badges li .patch-art { animation: none; }
+.shell .meter i { transform-origin: left center; transition: transform 280ms ease-out; }
+.training .receipt { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .training .save:enabled:active > * { transform: scale(.96); }
+  .training .save[data-sending] strong { animation: press-in 180ms ease-out; }
+  .training .receipt > svg { animation: checked 260ms ease-out; }
+  .training .receipt[data-flight]::after {
+    content: "+" attr(data-gain); content: "+" attr(data-gain) / "";
+    position: absolute; z-index: 3; left: 72%; top: 100%; pointer-events: none;
+    display: grid; place-items: center; min-width: 46px; height: 38px; margin: -19px 0 0 -23px; padding: 0 6px;
+    background: var(--zlata); color: var(--ink); border: 2px solid var(--papir); border-radius: 22px;
+    font-weight: 1000; font-size: 19px; opacity: 0; animation: to-cup 480ms cubic-bezier(.36,.03,.69,.97) both;
+  }
+  .goal .cup.fresh[data-welcome] img { animation: cup-lift 540ms ease-out; }
+  .new-badges li .patch-art { animation: badge-arrival 410ms ease-out backwards; }
+  .new-badges li:nth-child(2) .patch-art { animation-delay: 60ms; }
+  .new-badges li:nth-child(n+3) .patch-art { animation-delay: 110ms; }
+}
+@keyframes press-in { from { transform: translateY(2px) scale(.94); } }
+@keyframes checked {
+  from { transform: scale(.72) rotate(-14deg); }
+  55% { transform: scale(1.1) rotate(3deg); }
+}
+@keyframes to-cup {
+  0% { opacity: 0; transform: scale(.58); }
+  15% { opacity: 1; transform: scale(1.06); }
+  47% { opacity: 1; transform: translate(calc(var(--dx) * .37), calc(var(--dy) * .39)) rotate(-6deg); }
+  72% { transform: translate(calc(var(--dx) * .85), calc(var(--dy) * .54)) rotate(-3deg) scale(.93); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(.56); }
+}
+@keyframes cup-lift {
+  13% { transform: scale(1.07,.935); }
+  43% { transform: translateY(-13px) rotate(-7deg); }
+  70% { transform: scale(1.06,.945) rotate(3deg); }
+  86% { transform: translateY(-3px); }
+}
+@keyframes badge-arrival {
+  from { transform: translateY(-14px) rotate(-15deg) scale(.65); opacity: 0; }
+  33% { opacity: 1; }
+  62% { transform: translateY(3px) rotate(5deg) scale(1.09); }
+  82% { transform: rotate(-2deg) scale(.98); }
+}

@@ -1,0 +1,11 @@
+{
+  "tvare/patka.webp": { "keep": ["#a0c89b", "#93bb8f"], "spare": [[0, 0, 1, 0.7]] },
+  "tvare/usanka.webp": { "keep": ["#abe176"], "spare": [[0, 0, 1, 0.7]] },
+  "tvare/uzliky.webp": { "spare": [[0, 0, 1, 0.7]] },
+  "tvare/celenka.webp": { "keep": ["#6ee7d9"] },
+  "nasivky/kliky.webp": { "spare": [[0, 0.76, 1, 1]] },
+  "nasivky/nozicky.webp": { "spare": [[0.45, 0.8, 1, 1]] },
+  "nasivky/nozicky-divka.webp": { "spare": [[0.45, 0.8, 1, 1]] },
+  "nasivky/vikend.webp": { "spare": [[0, 0, 1, 0.5], [0, 0.83, 1, 1], [0, 0.6, 0.2, 1], [0.8, 0.6, 1, 1]] },
+  "nasivky/hvezda/vikend.webp": { "spare": [[0, 0, 1, 0.5], [0, 0.885, 1, 1], [0, 0.6, 0.18, 1], [0.82, 0.6, 1, 1], [0, 0.81, 0.29, 1], [0.69, 0.81, 1, 1]] }
+}

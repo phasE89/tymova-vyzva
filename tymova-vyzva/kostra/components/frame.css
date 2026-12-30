@@ -1,0 +1,129 @@
+.shell { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+html:has(.shell) { scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+.guest-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px var(--edge);
+  background: var(--gold-soft);
+  font-size: 15px;
+  font-weight: 800;
+}
+.guest-line button { flex: none; min-height: 44px; padding: 0 6px; font-weight: 900; text-decoration: underline; }
+.game-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 70px;
+  padding: calc(10px + env(safe-area-inset-top)) var(--edge) 18px;
+  background: var(--ink);
+  color: var(--papir);
+}
+.game-head::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 8px;
+  background: var(--scarf); background-position: center;
+}
+.game-head > svg { flex: none; }
+.head-name { display: grid; min-width: 0; line-height: 1.15; }
+.head-name strong { font-size: 20px; font-weight: 950; letter-spacing: -.025em; }
+.head-name span { font-size: 14px; }
+.head-today { display: grid; gap: 4px; flex: none; margin-left: auto; font-size: 14px; }
+.head-today strong { font-size: 20px; font-weight: 1000; }
+.head-today .meter { height: 6px; background: color-mix(in srgb, var(--papir) 26%, var(--ink)); }
+.tabs {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  padding: 6px max(4px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.tabs a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+.tab-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 30px;
+  border-radius: 16px;
+  transition: background .16s;
+}
+.tab-icon svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.tabs [aria-current] { font-weight: 1000; }
+.tabs [aria-current] .tab-icon { background: var(--ink); color: var(--papir); }
+.tab-count {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--zlata);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+.page { max-width: 660px; margin: 0 auto; padding: 20px var(--edge) 28px; }
+.page > section > h1 { margin-bottom: 16px; }
+@media (max-width: 359px) {
+  :root { --edge: max(10px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .game-head { gap: 6px; }
+  .head-name strong { font-size: 17px; }
+  .head-today strong { font-size: 17px; }
+  .tabs a { letter-spacing: -.035em; }
+}
+@media (min-width: 1024px) {
+  html:has(.shell) { scroll-padding-bottom: 10px; }
+  .shell { padding-bottom: 0; }
+  .game-head { gap: 14px; min-height: 88px; padding: 14px max(var(--edge), calc(50% - 600px)) 22px; }
+  .head-name { width: 18%; }
+  .head-name strong { font-size: clamp(18px, 1.8vw, 22px); }
+  .head-today { min-width: 15%; margin-left: 0; font-size: 16px; }
+  .tabs {
+    position: static;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .tabs a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 clamp(8px, 3vw - 23px, 18px);
+    border-radius: 12px;
+    font-size: 17px;
+  }
+  .tabs a:focus-visible { outline-color: var(--zlata); box-shadow: none; }
+  .tab-icon { width: auto; height: auto; }
+  .tabs a:hover { background: color-mix(in srgb, var(--papir) 14%, var(--ink)); }
+  .tabs a[aria-current] { background: var(--papir); color: var(--ink); }
+  .tabs [aria-current] .tab-icon { background: none; color: inherit; }
+  .tab-count { top: -11px; right: -9px; }
+  .page { max-width: 1160px; padding-block: clamp(32px, 5vh, 60px); }
+  .page-domu { max-width: 1256px; }
+}
+/* The name is already on the ticket directly below. */
+.shell:has(.ticket) .head-name strong { display: none; }
+.shell:has(.ticket) .head-name span { font-size: clamp(15px, 4vw, 17px); font-weight: 850; }

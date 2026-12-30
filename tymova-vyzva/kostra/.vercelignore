@@ -1,0 +1,12 @@
+# Na Vercel jde jen aplikace; testy, místní databáze a poznámky zůstávají v počítači.
+/*
+!/app
+!/components
+!/lib
+!/public
+!/vyzva.config.ts
+!/package.json
+!/package-lock.json
+!/next.config.mjs
+!/tsconfig.json
+*.test.ts

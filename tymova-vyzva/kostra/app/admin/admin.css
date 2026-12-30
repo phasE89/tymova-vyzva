@@ -1,0 +1,181 @@
+/* The coach's page: plain, readable, used with one hand beside the pitch. Colours come from the config. */
+.coach {
+  --bad: var(--deep);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--edge) 60px;
+  line-height: 1.4;
+}
+.coach :is(section, form, label, .panel, .row, .detail, fieldset) { min-width: 0; }
+.coach h1, .coach h2, .coach h3, .coach p, .coach ul, .coach ol { margin: 0; padding: 0; list-style: none; }
+.coach h1 { font-size: 25px; line-height: 1.15; letter-spacing: -.02em; }
+.coach h1 small { display: block; margin-top: 2px; color: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.coach h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+.coach h3 { padding: 12px 0 2px; color: var(--soft); font-size: 14px; letter-spacing: 0; }
+.coach h3::first-letter { text-transform: uppercase; }
+.coach .soft { color: var(--soft); font-size: 15px; }
+.coach form { display: grid; gap: 14px; }
+
+.coach-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--edge));
+  padding: calc(16px + env(safe-area-inset-top)) var(--edge) 24px;
+  background: var(--ink);
+  color: var(--papir);
+}
+.coach-head::after, .sign-in h1::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: var(--scarf);
+  background-position: center;
+}
+.coach .coach-head .secondary { background: transparent; color: var(--papir); border-color: var(--stitch); }
+.coach-head button:focus-visible { outline-color: var(--zlata); }
+.coach footer { margin-top: 22px; }
+.coach-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 16px 0;
+}
+.coach-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 4px 2px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.coach-tabs a[aria-current] { background: var(--ink); color: var(--papir); }
+.coach-tabs a:active, .coach .list-row:active, .coach .list-row[aria-expanded=true] { background: var(--gold-soft); color: var(--ink); }
+@media (hover: hover) {
+  .coach .list-row:hover, .coach-tabs a:not([aria-current]):hover { background: var(--tint); }
+  .coach :is(.primary, .secondary):enabled:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.coach section { display: grid; gap: 16px; }
+.coach .panel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 18px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--paper-edge);
+}
+.coach .sign-in { max-width: 400px; margin: 10vh auto 0; padding: 0 22px 18px; gap: 22px; }
+.coach .sign-in h1 {
+  position: relative;
+  padding: 24px 22px 30px;
+  margin-inline: -22px;
+  border-radius: 12px 12px 0 0;
+  background: var(--ink);
+  color: var(--papir);
+  font-size: 30px;
+  text-align: center;
+}
+.coach .sign-in a { display: grid; place-items: center; min-height: 44px; margin-top: -12px; }
+.coach .big { font-size: 30px; font-weight: 800; line-height: 1.1; }
+.coach .big small { font-size: 16px; font-weight: 600; }
+.coach progress { width: 100%; height: 12px; overflow: hidden; border: 0; border-radius: 6px; background: var(--line); appearance: none; }
+.coach progress::-webkit-progress-bar { background: var(--line); }
+.coach progress::-webkit-progress-value { background: var(--ink); }
+.coach progress::-moz-progress-bar { background: var(--ink); }
+
+/* --- Forms --- */
+.coach .row { display: grid; gap: 12px; }
+.coach .numbers, .coach .pair { grid-template-columns: 1fr 1fr; }
+@media (min-width: 360px) {
+  .coach .numbers:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.coach .field { display: grid; gap: 5px; align-content: start; font-size: 15px; font-weight: 700; }
+.coach .field small, .coach .switch small { color: var(--soft); font-size: 14px; font-weight: 600; }
+.coach input:not([type=checkbox]), .coach select, .coach textarea {
+  width: 100%; min-width: 0; min-height: 48px; padding: 9px 12px; border: 1.5px solid color-mix(in oklab, var(--klub-tmava) 60%, var(--card)); border-radius: 10px;
+  background: var(--card); color: var(--ink); font: inherit; font-size: 17px; font-weight: 600;
+}
+.coach textarea { line-height: 1.4; resize: vertical; field-sizing: content; }
+.coach input:disabled { border-color: var(--line); background: color-mix(in oklab, var(--papir) 45%, var(--card)); color: var(--soft); opacity: 1; }
+.coach fieldset { display: grid; gap: 12px; margin: 0; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--line); }
+.coach legend { padding: 0 0 8px; font-weight: 800; }
+.coach fieldset > .secondary { justify-self: start; }
+.coach .switch { min-height: 44px; display: flex; gap: 12px; align-items: flex-start; font-weight: 700; cursor: pointer; }
+.coach .switch input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--klub-tmava); }
+.coach .switch small { display: block; }
+.coach .primary, .coach .secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 8px 16px; border-radius: 10px;
+  font: inherit; font-weight: 850; text-decoration: none; cursor: pointer;
+}
+.coach .primary { border: 0; background: var(--klub-tmava); color: var(--papir); }
+.coach .secondary { min-height: 44px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 15px; }
+.coach .secondary svg { flex: none; width: 18px; height: 18px; }
+.coach .primary.danger { background: var(--bad); }
+.coach .secondary.danger { color: var(--bad); border: 2px dashed var(--bad); }
+.coach button:disabled { background: var(--tint); color: var(--ink); cursor: default; }
+.coach .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.coach .confirm { display: grid; gap: 10px; width: 100%; padding: 12px; border: 2px dashed var(--bad); border-radius: 10px; }
+.coach > .confirm { position: sticky; z-index: 2; top: 8px; margin-bottom: 14px; }
+.coach .save-bar { position: sticky; bottom: 0; display: grid; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--papir) 30%); }
+
+.coach .notice { padding: 11px 14px; border-radius: 10px; background: color-mix(in oklab, var(--klub) 14%, var(--card)); font-weight: 700; }
+.coach .notice.bad { background: color-mix(in oklab, var(--bad) 11%, var(--card)); color: var(--bad); border: 2px dashed var(--bad); }
+/* Stays in sight when the change was made far down a list. */
+.coach > .notice { position: sticky; z-index: 2; top: 8px; margin-bottom: 14px; }
+.coach .sum { padding: 11px 14px; border-radius: 10px; background: color-mix(in oklab, var(--klub) 11%, var(--card)); }
+.coach .sum.warn { background: color-mix(in oklab, var(--zlata) 32%, var(--card)); }
+.coach .code { font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+
+/* --- Lists --- */
+.coach .names { display: grid; gap: 7px; }
+.coach .names h2 { font-size: 16px; }
+.coach .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.coach .chips li { padding: 5px 11px; border-radius: 8px; background: color-mix(in oklab, var(--klub) 12%, var(--card)); font-weight: 700; }
+.coach .chips.alert li { background: color-mix(in oklab, var(--zlata) 40%, var(--card)); }
+.coach .lines p { display: flex; flex-wrap: wrap; gap: 0 7px; padding: 5px 0; }
+.coach .lines time { width: 48px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.coach .list-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.coach .list > li:first-child > .list-row, .coach h3 + .list-row { border-top: 0; }
+.coach .list-row[aria-expanded]::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 6px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.coach .list-row[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.coach .list-row span { display: grid; flex: 1; min-width: 0; }
+.coach .list-row small { color: var(--soft); font-size: 14px; font-weight: 600; }
+.coach .list-row mark { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: color-mix(in oklab, var(--zlata) 40%, var(--card)); color: inherit; font-size: 14px; }
+.coach .list-row em { flex: none; font-style: normal; font-weight: 850; }
+.coach .shirt { display: grid; flex: none; place-items: center; width: 42px; height: 38px; border-radius: 8px; background: var(--klub-tmava); color: var(--papir); font-style: normal; font-weight: 800; }
+.coach .detail { display: grid; gap: 12px; padding: 6px 0 18px; }
+
+@media (min-width: 620px) {
+  .coach .panel:not(.sign-in) { padding: 24px; }
+  .coach-tabs { grid-template-columns: repeat(6, 1fr); }
+  .coach .row { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  .coach .row:has(> .primary) { grid-template-columns: 1fr 1fr auto; }
+  .coach .row > .primary { margin-top: 26px; }
+  .coach .panel.confirm { grid-template-columns: auto 1fr; justify-items: start; }
+  .coach .panel.confirm p { grid-column: 1 / -1; }
+  .coach .row:has(> .primary):not(:has(> .field + .field)) { grid-template-columns: 1fr auto; }
+  .coach .numbers { grid-template-columns: repeat(3, 1fr); }
+  .coach .confirm { grid-template-columns: 1fr auto auto; align-items: center; }
+}
+
+@media (max-width: 440px) {
+  .coach .pair:has(input[type=date]) { grid-template-columns: 1fr; }
+  .coach .link .primary { justify-self: start; }
+  .coach-tabs a { font-size: 14px; }
+  .coach footer > * { flex: 1 1 auto; }
+}
+@media (min-width: 1024px) {
+  .coach:has(.coach-head) { max-width: 1080px; display: grid; grid-template-columns: 240px 1fr; column-gap: 36px; align-items: start; }
+  .coach-head { grid-column: 1 / -1; margin: 0 0 32px; border-radius: 0 0 12px 12px; }
+  .coach-tabs { position: sticky; top: 24px; grid-template-columns: auto; margin: 0; grid-row: 2 / span 4; }
+  .coach-tabs a { justify-items: start; padding-inline: 16px; font-size: 17px; }
+  .coach > :is(section, .notice, .confirm, footer) { grid-column: 2; }
+}

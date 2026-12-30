@@ -1,0 +1,36 @@
+/* The stage always covers its parent. --u is one unit of the picture, which is 1536 x 1024 of them. */
+.scene { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.scene-stage { --u: calc(max(100cqw, 150cqh) / 1536); position: absolute; left: calc(50cqw - 768 * var(--u)); top: calc(50cqh - 600 * var(--u)); width: calc(1536 * var(--u)); height: calc(1024 * var(--u)); }
+.scene-back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-post { position: absolute; left: calc(168 * var(--u)); top: calc(338 * var(--u)); width: calc(48 * var(--u)); height: calc(274 * var(--u)); }
+/* The mesh is part of the background. Move just the patch inside the posts. */
+.scene-net { position: absolute; left: calc(var(--nx) * var(--u)); top: calc(var(--ny) * var(--u)); width: calc(var(--nw) * var(--u)); height: calc(var(--nh) * var(--u)); overflow: hidden; pointer-events: none; }
+.scene-net i { display: block; height: 100%; background: var(--back) calc(var(--nx) * var(--u) * -1) calc(var(--ny) * var(--u) * -1) / calc(1536 * var(--u)) calc(1024 * var(--u)); }
+/* At least 44 px to hit; the picture stands at the bottom of that box. */
+.scene-toy { position: absolute; z-index: 1; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); display: grid; place-items: end center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transform: translate(-50%, -100%); }
+.scene-toy img { display: block; width: calc(var(--w) * var(--u)); height: auto; max-width: none; pointer-events: none; }
+.scene-kuzele .toy-picture, .scene-ptacek .toy-picture { align-self: end; line-height: 0; }
+/* Only the hanging part swings. The bracket stays bolted to the post. */
+.toy-picture, .lamp-hook { grid-area: 1 / 1; position: relative; pointer-events: none; }
+.lamp-hook { clip-path: polygon(0 0,100% 0,100% 30%,34% 30%,34% 53%,0 53%); }
+.scene-lampa .toy-picture { clip-path: polygon(34% 28%,100% 28%,100% 100%,0 100%,0 53%,34% 53%); }
+.scene-lampa .toy-picture::after { content: ""; position: absolute; inset: 0; background: #100e20; mask: var(--picture) center / contain no-repeat; opacity: 0; }
+.scene-lampa .toy-picture[data-off]::after { opacity: .72; }
+.scene-toy:active .toy-picture { opacity: .84; }
+/* The whistle hangs near the right edge: its box starts at the edge and grows to the left. */
+.scene-pistalka { --gap: 37; place-items: end; padding-right: calc(var(--gap) * var(--u)); transform: translate(calc((var(--w) / 2 + var(--gap)) * var(--u) - 100%), -100%); }
+/* The robin stands on the fence next to the whistle: its box grows to the left. */
+.scene-ptacek { justify-items: end; transform: translate(calc(var(--w) / 2 * var(--u) - 100%), -100%); }
+/* Things high on a wall: the box grows down. */
+.scene-toy.high { place-items: start center; transform: translate(-50%, 0); }
+.scene-zvonek .toy-picture { clip-path: polygon(61% 15%,74% 15%,74% 24%,100% 40%,100% 100%,30% 100%,30% 55%,37% 47%,48% 28%,61% 23%); }
+.scene-zvonek .lamp-hook { clip-path: polygon(0 0,100% 0,100% 24%,74% 24%,74% 15%,61% 15%,61% 23%,48% 28%,37% 47%,30% 55%,0 55%); }
+.toy-shadow { pointer-events: none; position: absolute; z-index: -1; left: 50%; bottom: calc(var(--w) * var(--u) * -.08); width: calc(var(--w) * var(--u) * 1.3); height: calc(var(--w) * var(--u) * .28); transform: translateX(-46%); border-radius: 50%; background: radial-gradient(closest-side, var(--ground), transparent); opacity: .75; }
+/* A tall window shows only the right part of the picture: the toys move into it, the lamp keeps to the left edge. */
+@container (max-aspect-ratio: 11 / 10) {
+  .scene-stage { left: calc(100cqw - 1523 * var(--u)); top: calc(50cqh - 512 * var(--u)); }
+  .scene-toy { left: calc(var(--tx) * var(--u)); top: calc(var(--ty) * var(--u)); }
+  .scene-post { left: calc(1553 * var(--u) - 100cqw); top: calc(368 * var(--u)); }
+  .scene-pistalka { --gap: 24; }
+  .scene-lampa { left: calc(1647 * var(--u) - 100cqw); top: calc(596 * var(--u)); }
+}

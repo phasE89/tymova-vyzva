@@ -1,0 +1,29 @@
+.player-card .card-dialog-paper { padding: 0; }
+.player-card header {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 68px 22px 20px;
+  background: var(--gold-soft);
+}
+.player-card header .avatar { box-shadow: 0 0 0 3px var(--card); }
+.player-card h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0; }
+.player-card .dialog-close { background: var(--card); }
+.pass { margin: 18px 20px 0; }
+.pass-first { margin-top: 8px; color: var(--soft); font-size: 15px; text-align: center; }
+.pass .sent { background: none; min-height: 44px; color: var(--ink); }
+.player-card .facts { margin: 18px 20px; text-align: center; }
+.player-card h3 { margin: 18px 20px 12px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 20px; }
+.player-card h3 span { margin-left: 5px; color: var(--soft); }
+.player-card .muted { margin: 0 20px 24px; }
+.card-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 12px 8px; padding: 0 20px 24px; }
+.card-badges button { min-width: 52px; min-height: 52px; border-radius: 8px; }
+@media (max-width: 359px) {
+  .player-card header { grid-template-columns: 56px 1fr auto; padding: 22px 60px 22px 12px; gap: 8px; }
+  .player-card header .avatar { width: 56px; height: 56px; }
+  .player-card header > svg { width: 44px; height: auto; }
+}
+.player-card header[data-long] { grid-template-columns: 1fr auto; padding-right: 20px; }
+.player-card header[data-long] h2 { grid-area: 2 / 1 / 3 / -1; font-size: 23px; }
+.player-card header[data-long] > svg { margin-right: 56px; }

@@ -1,0 +1,121 @@
+.training { min-width: 0; }
+.training-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.training-head p { flex: none; font-size: 14px; font-weight: 800; line-height: 1.25; text-align: right; }
+.training-head span { display: block; color: var(--soft); font-weight: 700; }
+.training-closed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  font-weight: 850;
+}
+.training-closed svg { flex: none; width: 20px; }
+/* The coach's note for somebody who has no training yet. */
+.training-hello { margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: var(--gold-soft); }
+.training-hello strong { display: block; font-weight: 1000; text-align: right; }
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  align-content: center;
+  gap: 0 10px;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 8px 14px 11px;
+  border-radius: 14px;
+  background: var(--zlata);
+  box-shadow: inset 0 -5px 0 color-mix(in oklab, var(--zlata) 76%, var(--ink));
+  font-size: 17px;
+  font-weight: 800;
+}
+.save span { text-wrap: balance; }
+.save strong { font-size: 21px; font-weight: 1000; letter-spacing: -.03em; }
+.save:active:enabled { box-shadow: none; translate: 0 3px; }
+.save:disabled { background: color-mix(in srgb, var(--ink) 12%, var(--card)); box-shadow: none; color: var(--soft); }
+.training-hint {
+  min-height: 60px;
+  margin-top: 12px;
+  border: 2px dashed var(--ink);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  font-weight: 850;
+  text-align: center;
+}
+.training-tip { margin-top: 12px; color: var(--soft); font-weight: 750; text-align: center; text-wrap: balance; }
+.receipt {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+.receipt > svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--papir);
+  stroke-width: 3.6;
+}
+.receipt p > * { display: block; line-height: 1.22; }
+.receipt strong { font-size: 20px; font-weight: 1000; letter-spacing: -.03em; }
+.receipt em { font-size: 15px; }
+.training .error { margin-top: 10px; }
+.training > .quiet-button { margin-top: 0; }
+
+.rules { line-height: 1.4; }
+.rules ul { margin: 14px 0; border-block: 1px solid var(--line); }
+.rules li { padding: 11px 0; }
+.rules li + li { border-top: 1px solid var(--line); }
+.rules li strong { display: block; font-size: 18px; font-weight: 1000; }
+.rules p + p { margin-top: 8px; }
+.time-fields {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 12px;
+  font-size: 32px;
+  font-weight: 1000;
+}
+.time-fields label { display: grid; justify-items: center; gap: 2px; color: var(--soft); font-size: 15px; font-weight: 800; }
+.time-fields b { margin-bottom: 22px; }
+.time-fields input {
+  width: 104px;
+  height: 72px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 1000;
+  text-align: center;
+}
+.time-entry p { margin-bottom: 16px; text-align: center; }
+
+.training:has(.training-closed) .drill-picture { filter: grayscale(1); }
+@media (min-width: 1024px) {
+  .training-head { margin-bottom: 26px; align-items: center; }
+  .training-head h1 { font-size: clamp(40px, 3.8vw, 54px); }
+  .training-head p { font-size: 17px; }
+  .training .save, .training .receipt { margin-top: 20px; min-height: 70px; }
+  .save strong { font-size: 24px; }
+  .training > .quiet-button { margin-top: 12px; }
+}
+/* Before the first training the coach's greeting must not push Save under the bar of a short phone. */
+@media (max-width: 1023px) and (max-height: 760px) {
+  .training:has(.training-hello) { display: flex; flex-direction: column; }
+  .training-hello { order: 1; }
+}

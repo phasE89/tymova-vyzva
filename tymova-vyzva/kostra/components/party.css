@@ -1,0 +1,51 @@
+.card-dialog.party { width: min(520px, calc(100vw - 24px)); background: var(--klub-tmava); color: var(--papir); text-align: center; }
+.party .dialog-close { background: var(--papir); color: var(--ink); }
+.card-dialog.party h2 { padding: 6px 44px 0 0; font-size: clamp(25px, 8.3vw, 46px); line-height: 1.02; text-wrap: balance; }
+.party-stage {
+  /* The mascot is dark: it needs light behind it on a dark club colour. */
+  background: radial-gradient(ellipse 50% 56% at 50% 46%, color-mix(in srgb, var(--papir) 38%, var(--klub-tmava)), var(--klub-tmava));
+  position: relative; display: grid; place-items: end center; isolation: isolate; --line-white: color-mix(in srgb, var(--papir) 50%, transparent); overflow: hidden; margin: 0 -20px; }
+@media (min-width: 900px) { .party-stage { margin-inline: -28px; } }
+.party-stage::before { content: ""; position: absolute; z-index: -1; width: min(94%, 330px); height: 23%; bottom: 3%; border: 2px solid color-mix(in srgb, var(--papir) 40%, transparent); border-radius: 50%; background: linear-gradient(90deg, transparent 49.6%, var(--line-white) 49.6% 50.4%, transparent 50.4%), var(--klub); }
+.party-stage::after { content: ""; position: absolute; z-index: -1; width: min(45%, 160px); height: 12%; bottom: 8.5%; border: 2px solid var(--line-white); border-radius: 50%; }
+.party-dancer { display: block; width: 100%; height: calc(min(260px, 68vw, 31dvh) * 176 / 172); border-radius: 30px; }
+.party-dancer:focus-visible { outline-offset: -4px; }
+.party-stage > img { margin: 16px; }
+.party-message {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: var(--papir);
+  color: var(--ink);
+  font-size: 17px;
+  text-align: left;
+}
+.party-message p + p { margin-top: 9px; }
+.party-sign { font-weight: 1000; text-align: right; }
+.prize {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 88px;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--zlata);
+  color: var(--ink);
+  font-size: 17px;
+}
+.prize strong { font-size: 20px; font-weight: 1000; letter-spacing: -.02em; }
+.prize svg { width: 28px; height: 28px; }
+.prize.turned { animation: turn-in .29s ease-out; }
+@keyframes turn-in { from { transform: perspective(600px) rotateY(80deg); } }
+.party .main-button {
+  background: var(--papir);
+  box-shadow: inset 0 -4px 0 color-mix(in oklab, var(--papir) 82%, black);
+  color: var(--ink);
+}
+.party :focus-visible { outline-color: var(--zlata); }
+/* A podium for the teams without football: the same circle without the pitch's halfway line. */
+.party-stage.podium::before { background: var(--klub); }

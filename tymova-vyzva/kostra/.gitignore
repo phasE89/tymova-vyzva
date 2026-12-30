@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.local-db/
+databaze.sql
+klice-pro-vercel.txt
+qa/snimky/
+*.tsbuildinfo
+next-env.d.ts
+.vercel

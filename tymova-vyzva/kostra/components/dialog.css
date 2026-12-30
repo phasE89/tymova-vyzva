@@ -1,0 +1,45 @@
+/* --- A paper card over the page --- */
+.card-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--deep) 34%, transparent);
+  background: var(--card);
+  color: var(--ink);
+  animation: card-in .26s cubic-bezier(.2, 1.1, .4, 1);
+}
+.card-dialog::backdrop { background: color-mix(in srgb, var(--deep) 68%, transparent); }
+.card-dialog-paper { position: relative; padding: 24px clamp(16px, 5vw, 26px); }
+.card-dialog h2 { padding-right: 44px; font-size: 26px; font-weight: 1000; letter-spacing: -.04em; }
+.dialog-close {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.dialog-close svg { width: 22px; height: 22px; stroke-width: 2.6; }
+@keyframes card-in { from { translate: 0 26px; opacity: 0; } }
+
+
+.card-dialog .dialog-close:focus-visible { outline-color: var(--ink); }
+.card-dialog.party .dialog-close:focus-visible { outline-color: var(--zlata); }
+.party .card-dialog-paper { padding-block: 18px 12px; }
+.party .party-message { border-radius: 6px 6px 16px 6px; }
+.party .prize { position: relative; border-radius: 12px; margin-bottom: 4px; }
+.party .prize::before {
+  content: ""; position: absolute; inset: 5px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 8px;
+}
+.party .card-dialog-paper .main-button { color: inherit; background: none; box-shadow: none; min-height: 46px; }

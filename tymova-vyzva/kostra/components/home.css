@@ -1,0 +1,61 @@
+.home { display: grid; gap: 9px; }
+.home-scene {
+  position: relative;
+  height: clamp(124px, 37vw, 248px);
+  margin: -20px calc(-1 * var(--edge)) 0;
+  overflow: hidden;
+  background: var(--tint);
+}
+.home-title {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  max-width: 48%;
+  padding: 8px 16px 2px var(--edge);
+  border-top-right-radius: 18px;
+  background: var(--papir);
+  font-size: clamp(17px, 4.7vw, 22px);
+  font-weight: 850;
+  pointer-events: none;
+}
+.home-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  width: 14px;
+  height: 14px;
+  border-bottom-left-radius: 100%;
+  box-shadow: -5px 5px 0 4px var(--papir);
+}
+.home-scene:not(:has(.scene)) { height: auto; margin: 0; background: none; }
+.home-scene:not(:has(.scene)) .home-title { position: static; max-width: none; padding: 0; }
+@media (min-width: 1024px) {
+  .home { grid-template: auto 1fr / minmax(0, 40fr) minmax(0, 60fr); gap: 0 clamp(28px, 3vw, 52px); align-items: start; }
+  .home-scene { height: auto; aspect-ratio: 1.9; margin: 0; border-radius: 24px 24px 0 0; }
+  .home-title { padding: 12px 20px 4px 28px; max-width: 65%; font-size: 26px; background: var(--ink); color: var(--papir); }
+  .home-title::after { box-shadow: -5px 5px 0 4px var(--ink); }
+  .home-scene:not(:has(.scene)) { aspect-ratio: auto; background: var(--ink); padding: 24px 28px 0; }
+  .home > .training { grid-area: 1 / 2 / span 2; }
+  .home > .goal { grid-area: 2 / 1; border-radius: 0 0 24px 24px; padding: 20px 28px 12px; }
+}
+/* On a phone the save button belongs above the bottom bar, whatever the number of drills and the browser's own bars.
+   --room is what the scene and the rows may take together: first the rows give way, then the scene. */
+@media (max-width: 1023px) {
+  .home {
+    --room: calc(100svh - 268px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    --scene: clamp(124px, 37vw, 248px);
+    --row: clamp(65px, (var(--room) - var(--scene)) / var(--drills), var(--tall, 90px));
+  }
+  .home:has([data-count="5"]) { --tall: 77px; }
+  .home-scene { height: clamp(84px, var(--room) - var(--drills) * 65px, var(--scene)); }
+  .home .drill { min-height: var(--row); padding-block: 2px; }
+  .home .drill-picture { height: calc(var(--row) - 7px); }
+}
+@media (max-height: 620px) and (max-width: 359px) {
+  .home { --room: calc(100svh - 246px); gap: 6px; }
+  .home .training-head { margin-bottom: 6px; }
+  .home .save { margin-top: 8px; min-height: 50px; padding: 5px 8px 8px; gap: 0 6px; font-size: 15px; }
+  .home .save strong { font-size: 18px; }
+}
